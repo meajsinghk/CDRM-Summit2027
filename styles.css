@@ -340,7 +340,7 @@ section {
 .rate-header,
 .rate-row {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .8fr) repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -378,6 +378,13 @@ section {
 
 .registration-cta {
   margin-top: 32px;
+}
+
+.foundation-disclosure {
+  margin: 24px 0 0;
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .location-intro {
@@ -868,10 +875,28 @@ section {
 
 .sponsorship-list .srow {
   display: grid;
-  grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr);
+  grid-template-columns: minmax(0, .55fr) minmax(0, 1.35fr) minmax(72px, .2fr);
   gap: 8px 32px;
   padding: 10px 0;
   border: 0;
+}
+
+.sponsorship-header {
+  display: grid;
+  grid-template-columns: minmax(0, .55fr) minmax(0, 1.35fr) minmax(72px, .2fr);
+  gap: 8px 32px;
+  padding: 0 0 8px;
+  border-bottom: 2px solid var(--navy);
+  color: var(--grey);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sponsorship-fmv {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .sponsorship-list .srow:first-child {
@@ -1383,14 +1408,14 @@ section {
   }
 
   .rate-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px 16px;
   }
   .rate-label {
     grid-column: 1 / -1;
   }
   .rate-header {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .rate-header span:first-child {
     display: none;
@@ -1416,9 +1441,13 @@ section {
     flex-direction: column;
     align-items: flex-start;
   }
-  .sponsorship-list .srow {
+  .sponsorship-list .srow,
+  .sponsorship-header {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  .sponsorship-header span:first-child {
+    display: none;
   }
 }
 
