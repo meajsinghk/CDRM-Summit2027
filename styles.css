@@ -303,6 +303,38 @@ section {
   margin: 0 -12px;
 }
 
+.agenda-session-heading {
+  margin: 8px -12px 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--navy);
+  background: #eef3fa;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+
+.agenda-theme-science {
+  background: #edf4f7;
+  padding: 12px;
+  margin: 0 -12px;
+  border-top: 0;
+}
+
+.agenda-theme-commercial {
+  background: #f7f0e9;
+  padding: 12px;
+  margin: 0 -12px;
+  border-top: 0;
+}
+
+.agenda-theme-policy {
+  background: #f1eff8;
+  padding: 12px;
+  margin: 0 -12px;
+  border-top: 0;
+}
+
 .agenda-location {
   display: block;
   margin-bottom: 4px;
