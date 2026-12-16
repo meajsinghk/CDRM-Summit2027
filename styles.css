@@ -257,7 +257,7 @@ section {
 /* LOCATION PAGE */
 .agenda-board {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: 1fr;
   gap: 48px;
   margin-top: 32px;
 }
@@ -301,6 +301,80 @@ section {
   background: var(--band);
   padding: 12px;
   margin: 0 -12px;
+}
+
+.agenda-location {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.agenda-session-type {
+  display: block;
+  color: var(--grey);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.agenda-speaker {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.agenda-affiliation,
+.agenda-title {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.agenda-title {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.presentation-dialog-layout {
+  padding: 36px;
+}
+
+.presentation-dialog-layout h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 26px;
+}
+
+.presentation-dialog-meta {
+  margin: 0 0 18px;
+  color: var(--grey);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.presentation-dialog-title {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.presentation-dialog-content {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  color: var(--ink);
+  line-height: 1.6;
 }
 
 .rate-grid {
