@@ -314,6 +314,18 @@ section {
   grid-template-columns: 112px minmax(0, 1fr);
 }
 
+.agenda-session-heading-science {
+  background: #edf4f7;
+}
+
+.agenda-session-heading-commercial {
+  background: #f7f0e9;
+}
+
+.agenda-session-heading-policy {
+  background: #f1eff8;
+}
+
 .agenda-theme-science {
   background: #edf4f7;
   padding: 12px;
@@ -333,6 +345,18 @@ section {
   padding: 12px;
   margin: 0 -12px;
   border-top: 0;
+}
+
+.agenda-theme-science,
+.agenda-theme-commercial,
+.agenda-theme-policy {
+  grid-template-columns: 1fr;
+}
+
+.agenda-theme-science .agenda-time,
+.agenda-theme-commercial .agenda-time,
+.agenda-theme-policy .agenda-time {
+  display: none;
 }
 
 .agenda-location {
