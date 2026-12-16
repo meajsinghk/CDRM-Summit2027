@@ -39,6 +39,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const presentationDialog = document.getElementById('presentation-dialog');
   if (presentationDialog && typeof presentationDialog.showModal === 'function') {
+    const setChemicalSubscripts = (element, text) => {
+      element.replaceChildren();
+      const formulaPattern = /(CO2|H2O|N2|O2|CH4|NH3)/gi;
+      let previousIndex = 0;
+
+      for (const match of text.matchAll(formulaPattern)) {
+        if (match.index > previousIndex) {
+          element.append(document.createTextNode(text.slice(previousIndex, match.index)));
+        }
+
+        element.append(document.createTextNode(match[0].slice(0, -1)));
+        const subscript = document.createElement('sub');
+        subscript.textContent = match[0].slice(-1);
+        element.append(subscript);
+        previousIndex = match.index + match[0].length;
+      }
+
+      if (previousIndex < text.length) {
+        element.append(document.createTextNode(text.slice(previousIndex)));
+      }
+    };
+
     const presentationAbstracts = {
       'saloni-shah': `While market-based funding kickstarted Carbon Dioxide Removal (CDR), it cannot sustain gigaton scale. Concentrated corporate buyer demand, high perceived risk, lack of permitting and policy clarity, and missing physical, economic, social, and liability infrastructure create an acute funding and development gap between early-stage and larger-scale investment. Because CDR pathways vary sharply in durability, supply chains, energy requirements, deployment models, and enabling conditions, no single financing mechanism fits all. This presentation proposes a sequenced public-private funding architecture that matches financial instruments to technological and institutional readiness, including public ownership of shared infrastructure, pooled procurement funds, green bonds, financial intermediaries, and a transition corporation with state matching.`,
       'matt-timmins': `Scaling novel CDR from roughly 2 MtCO2 per year to gigatonnes rests on policy and finance decisions worth billions. Current integrated assessment models and cost curves chase single “optimal” numbers and omit buyer certainty, lender risk appetite, verification stringency, and social licence. ClimateNiche CIC has built an open-source agent-based model that simulates developers, buyers, lenders, communities, standards bodies, and government as interacting actors. The presentation demonstrates a live decision-support framework for testing policy sequences and co-producing future versions with developers, buyers, financiers, communities, policymakers, and verifiers.`,
@@ -53,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'jasper-wong': `Airhive is a direct air capture company founded in 2022 that is developing fluidized lime-sorbent technology for clean industry and carbon-credit applications. This presentation discusses commercial DAC project delivery across the UK, Europe, North America, and Australia, including the impact of government policy and incentives and the requirements for secure, low-carbon industrial supply chains.`,
       'kevin-norfleet': `Carbon capture and utilization offers a complementary pathway to geological storage by converting captured CO2 into chemicals and materials that can displace conventional fossil-carbon feedstocks. This presentation shares practical lessons from Celanese’s commercial-scale operation of a 180,000-ton-per-year CO2-to-methanol project, including carbon accounting, customer adoption, green premiums, project economics, and implementation at scale.`,
       'wim-vermaas': `The panel explores ways to turn DAC-generated CO2 into a resource, with an emphasis on economic feasibility and sustainability. Panelists discuss the best uses for captured CO2, whether DAC makes sense for particular applications, key process improvements, scaling challenges, and near-term developments needed to advance CO2 utilization.`,
-      'jennifer-wade-session6': `As carbon dioxide removal moves from research to deployment, many potential sites are near tribal lands in the Southwest and Intermountain West. This panel brings together established and emerging tribal energy leaders to discuss whether engineered carbon removal fits tribal values and how Indigenous values can shape its future. Discussion addresses land and water relationships, drought and extraction, carbon governance, project benefits, siting, consent, and tribal sovereignty.`
+      'jennifer-wade-session6': `As carbon dioxide removal moves from research to deployment, many potential sites are near tribal lands in the Southwest and Intermountain West. This panel brings together established and emerging tribal energy leaders to discuss whether engineered carbon removal fits tribal values and how Indigenous values can shape its future. Discussion addresses land and water relationships, drought and extraction, carbon governance, project benefits, siting, consent, and tribal sovereignty.`,
+      'ryan-lively': `TBD`
     };
 
     presentationDialog.querySelector('.speaker-dialog-close')?.addEventListener('click', () => presentationDialog.close());
@@ -68,9 +91,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('presentation-dialog-name').textContent = button.dataset.name || '';
         document.getElementById('presentation-dialog-meta').textContent =
           [button.dataset.type, button.dataset.affiliation].filter(Boolean).join(' · ');
-        document.getElementById('presentation-dialog-title').textContent = button.dataset.title || '';
-        document.getElementById('presentation-dialog-content').textContent =
-          presentationAbstracts[button.dataset.presentationDialog] || 'Abstract not yet provided.';
+        setChemicalSubscripts(
+          document.getElementById('presentation-dialog-title'),
+          button.dataset.title || ''
+        );
+        setChemicalSubscripts(
+          document.getElementById('presentation-dialog-content'),
+          presentationAbstracts[button.dataset.presentationDialog] || 'Abstract not yet provided.'
+        );
         presentationDialog.showModal();
       });
     });
