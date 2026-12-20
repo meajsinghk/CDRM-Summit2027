@@ -386,6 +386,13 @@ section {
   font-weight: 400;
 }
 
+.agenda-panelists {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .agenda-title {
   margin-top: 6px;
   font-style: italic;
